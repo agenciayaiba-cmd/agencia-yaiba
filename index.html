@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Yaiba | Agencia de IA</title>
+<meta name="description" content="Ayudamos a negocios que venden por Instagram a dar el salto: web, automatizaciones, anuncios y clientes que vuelven solos."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#000;--surface:#0C0C0C;--card:#111;--border:#1E1E1E;
+  --purple:#7B5CF0;--pl:#A78BFA;--white:#fff;--text:#D1D5DB;--muted:#6B7280;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+nav{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;background:rgba(0,0,0,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.nav-brand svg{width:26px;height:32px}
+.nav-name{font-family:'Orbitron',sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.28em;color:var(--white)}
+.nav-cta{background:var(--purple);color:#fff;text-decoration:none;padding:.5rem 1.3rem;font-size:.82rem;font-weight:700;letter-spacing:.04em;border-radius:4px;transition:background .2s,transform .15s}
+.nav-cta:hover{background:var(--pl);transform:translateY(-1px)}
+
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 5rem;position:relative;overflow:hidden}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse 65% 55% at 50% 42%,rgba(123,92,240,.18) 0%,transparent 70%);pointer-events:none}
+.hero-logo{width:110px;height:110px;margin-bottom:2.5rem;object-fit:contain;filter:drop-shadow(0 0 28px rgba(123,92,240,.65));animation:gpulse 3s ease-in-out infinite}
+@keyframes gpulse{0%,100%{filter:drop-shadow(0 0 28px rgba(123,92,240,.65))}50%{filter:drop-shadow(0 0 48px rgba(123,92,240,.95))}}
+.hero-title{font-family:'Orbitron',sans-serif;font-size:clamp(2.5rem,8vw,5rem);font-weight:900;letter-spacing:.3em;color:var(--white);line-height:1;margin-bottom:.55rem}
+.hero-sub{font-size:.75rem;letter-spacing:.55em;color:var(--pl);text-transform:uppercase;margin-bottom:2.8rem}
+.hero-tag{font-size:clamp(1rem,2.5vw,1.2rem);color:var(--muted);max-width:500px;line-height:1.8;margin-bottom:3rem}
+.hero-tag strong{color:var(--white);font-weight:600}
+.hero-btn{display:inline-flex;align-items:center;gap:.55rem;background:var(--purple);color:#fff;text-decoration:none;padding:1rem 2.8rem;font-size:.97rem;font-weight:700;border-radius:5px;box-shadow:0 0 40px rgba(123,92,240,.4);transition:background .2s,transform .15s,box-shadow .2s}
+.hero-btn:hover{background:var(--pl);transform:translateY(-3px);box-shadow:0 0 60px rgba(123,92,240,.6)}
+.hero-arrow{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+.sec{padding:5.5rem 2rem;border-top:1px solid var(--border)}
+.sec.dark{background:var(--surface)}
+.wrap{max-width:1080px;margin:0 auto}
+.eyebrow{display:block;font-size:.68rem;letter-spacing:.45em;text-transform:uppercase;color:var(--pl);margin-bottom:.9rem}
+.sec-title{font-family:'Orbitron',sans-serif;font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:700;color:var(--white);line-height:1.25;text-wrap:balance;margin-bottom:1.1rem}
+.sec-body{color:var(--muted);font-size:1rem;max-width:480px;line-height:1.75}
+
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3.5rem}
+.svc{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.75rem;transition:border-color .25s,transform .25s,box-shadow .25s}
+.svc:hover{border-color:var(--purple);transform:translateY(-4px);box-shadow:0 12px 40px rgba(123,92,240,.12)}
+.svc-ico{margin-bottom:1rem;color:var(--pl)}
+.svc-name{font-size:.98rem;font-weight:700;color:var(--white);margin-bottom:.45rem}
+.svc-desc{font-size:.855rem;color:var(--muted);line-height:1.65}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:4rem;position:relative}
+.steps::before{content:'';position:absolute;top:24px;left:17%;right:17%;height:1px;background:linear-gradient(90deg,transparent,var(--purple),transparent);opacity:.35}
+.step{text-align:center}
+.step-n{width:48px;height:48px;border-radius:50%;border:1px solid var(--purple);color:var(--pl);font-size:.82rem;font-weight:800;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;background:rgba(123,92,240,.07)}
+.step-name{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.45rem}
+.step-desc{font-size:.855rem;color:var(--muted);line-height:1.6}
+
+.cta{padding:6rem 2rem;border-top:1px solid var(--border);text-align:center;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 100%,rgba(123,92,240,.12) 0%,transparent 70%);pointer-events:none}
+.cta .sec-title{margin-bottom:.9rem}
+.cta-desc{color:var(--muted);font-size:1rem;max-width:440px;margin:0 auto 2.5rem;line-height:1.75}
+.btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-ig{display:inline-flex;align-items:center;gap:.55rem;background:var(--purple);color:#fff;text-decoration:none;padding:.85rem 2rem;font-size:.92rem;font-weight:700;border-radius:5px;box-shadow:0 0 28px rgba(123,92,240,.3);transition:background .2s,transform .15s}
+.btn-ig:hover{background:var(--pl);transform:translateY(-2px)}
+.btn-wa{display:inline-flex;align-items:center;gap:.55rem;background:transparent;color:#25D366;text-decoration:none;padding:.85rem 2rem;font-size:.92rem;font-weight:700;border:1px solid #25D366;border-radius:5px;transition:background .2s,transform .15s}
+.btn-wa:hover{background:rgba(37,211,102,.1);transform:translateY(-2px)}
+.btn-mail{display:inline-flex;align-items:center;gap:.55rem;background:transparent;color:var(--muted);text-decoration:none;padding:.85rem 2rem;font-size:.92rem;font-weight:700;border:1px solid var(--border);border-radius:5px;transition:border-color .2s,color .2s,transform .15s}
+.btn-mail:hover{border-color:var(--muted);color:var(--white);transform:translateY(-2px)}
+
+footer{border-top:1px solid var(--border);padding:1.5rem 2rem;text-align:center;font-size:.75rem;color:var(--muted);letter-spacing:.06em}
+.footer-link{background:none;border:none;color:var(--muted);font-size:.75rem;letter-spacing:.06em;cursor:pointer;text-decoration:underline;padding:0;margin-left:1.2rem;font-family:inherit}
+.footer-link:hover{color:var(--white)}
+
+.legal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:1.5rem;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
+.legal-overlay.open{visibility:visible;opacity:1;transition:opacity .25s}
+.legal-modal{background:#111;border:1px solid var(--border);border-radius:10px;max-width:680px;width:100%;max-height:85vh;display:flex;flex-direction:column;position:relative}
+.legal-header{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.75rem;border-bottom:1px solid var(--border)}
+.legal-header h2{font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:700;color:var(--white);letter-spacing:.1em}
+.legal-close{background:none;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer;line-height:1;padding:0}
+.legal-close:hover{color:var(--white)}
+.legal-body{padding:1.75rem;overflow-y:auto;font-size:.875rem;color:#9CA3AF;line-height:1.75}
+.legal-body h3{font-family:'Orbitron',sans-serif;font-size:.75rem;font-weight:700;color:var(--purple-light, #A78BFA);letter-spacing:.1em;text-transform:uppercase;margin:1.5rem 0 .5rem}
+.legal-body h3:first-child{margin-top:0}
+.legal-body p{margin-bottom:.75rem}
+
+@media(max-width:768px){
+  nav{padding:.85rem 1.25rem}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr;gap:2rem}
+  .steps::before{display:none}
+  .sec{padding:4rem 1.25rem}
+  .cta{padding:4rem 1.25rem}
+}
+@media(max-width:480px){
+  .svc-grid{grid-template-columns:1fr}
+  .hero{padding:7rem 1.25rem 4rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-brand">
+    <img src="FOTOSLOGOS/solologo.png" alt="" style="width:32px;height:32px;object-fit:contain">
+    <span class="nav-name">YAIBA</span>
+  </a>
+  <a href="https://instagram.com/agencia_yaiba" class="nav-cta" target="_blank" rel="noopener">Contáctanos</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <img class="hero-logo" src="FOTOSLOGOS/solologo.png" alt="Yaiba logo">
+  <h1 class="hero-title">YAIBA</h1>
+  <p class="hero-sub">Agencia de IA</p>
+  <p class="hero-tag">Ayudamos a negocios que <strong>venden por Instagram</strong> a dar el salto: web, automatizaciones, anuncios y clientes que vuelven solos.</p>
+  <a href="https://instagram.com/agencia_yaiba" class="hero-btn" target="_blank" rel="noopener">
+    Escríbenos por Instagram
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </a>
+  <div class="hero-arrow">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap">
+    <span class="eyebrow">Servicios</span>
+    <h2 class="sec-title">Todo lo que tu negocio necesita</h2>
+    <p class="sec-body">Sin tecnicismos. Nos cuentas qué quieres conseguir y lo hacemos realidad.</p>
+    <div class="svc-grid">
+      <div class="svc">
+        <div class="svc-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="svc-name">Página Web Profesional</div>
+        <p class="svc-desc">Tu negocio en internet con diseño a medida. Rápida y optimizada para que los clientes confíen desde el primer segundo.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+        <div class="svc-name">Tienda Online</div>
+        <p class="svc-desc">Vende tus productos 24/7 con catálogo, carrito y pago integrado. Tus clientes compran sin depender de un DM.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div class="svc-name">Chatbot con IA</div>
+        <p class="svc-desc">Un asistente inteligente que responde preguntas y atiende a tus clientes las 24 horas sin que estés pendiente.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <div class="svc-name">Anuncios Meta Ads</div>
+        <p class="svc-desc">Campañas en Facebook e Instagram que llegan a las personas que realmente quieren comprar lo que vendes.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div class="svc-name">Automatizaciones</div>
+        <p class="svc-desc">Procesos automáticos que te ahorran horas: confirmaciones de pedido, seguimiento de clientes y notificaciones.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
+        <div class="svc-name">Gestión de Redes</div>
+        <p class="svc-desc">Contenido, estrategia y presencia constante para que tu marca crezca mientras tú te dedicas a tu negocio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <span class="eyebrow">Cómo trabajamos</span>
+    <h2 class="sec-title">Sin reuniones interminables ni presupuestos misteriosos</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">01</div>
+        <div class="step-name">Hablamos</div>
+        <p class="step-desc">Nos cuentas tu negocio y qué quieres conseguir. Sin tecnicismos, como si le hablaras a un amigo.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <div class="step-name">Lo construimos</div>
+        <p class="step-desc">Diseñamos y desarrollamos tu solución usando las mejores herramientas de IA. Rápido y a medida.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <div class="step-name">Crecemos juntos</div>
+        <p class="step-desc">No desaparecemos tras la entrega. Hacemos seguimiento y nos aseguramos de que los resultados llegan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <span class="eyebrow">¿Empezamos?</span>
+    <h2 class="sec-title">Tu negocio puede llegar mucho más lejos</h2>
+    <p class="cta-desc">Escríbenos sin compromiso y en menos de 24 horas te contamos cómo podemos ayudarte.</p>
+    <div class="btns">
+      <a href="https://instagram.com/agencia_yaiba" class="btn-ig" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        Instagram
+      </a>
+      <a href="https://wa.me/34625401776" class="btn-wa" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        WhatsApp
+      </a>
+      <a href="mailto:agencia.yaiba@gmail.com" class="btn-mail">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        agencia.yaiba@gmail.com
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 Yaiba Agencia de IA · Todos los derechos reservados
+  <button class="footer-link" id="btn-privacidad">Política de Privacidad</button>
+</footer>
+
+<div class="legal-overlay" id="legal-overlay">
+  <div class="legal-modal">
+    <div class="legal-header">
+      <h2>Política de Privacidad</h2>
+      <button class="legal-close" id="legal-close">×</button>
+    </div>
+    <div class="legal-body">
+      <h3>Responsable del tratamiento</h3>
+      <p>Yaiba Agencia de IA · agencia.yaiba@gmail.com</p>
+
+      <h3>Qué datos recogemos</h3>
+      <p>Esta página web no dispone de formularios de contacto ni sistemas de registro. No recopilamos datos personales de forma directa a través de esta web.</p>
+      <p>Cuando contactas con nosotros a través de Instagram, WhatsApp o email, los datos que nos facilitas (nombre, número de teléfono, dirección de correo, mensaje) son tratados únicamente para responder a tu consulta y, en su caso, gestionar la prestación del servicio contratado.</p>
+
+      <h3>Finalidad del tratamiento</h3>
+      <p>Los datos facilitados se utilizan exclusivamente para atender tu consulta, proporcionarte información sobre nuestros servicios y, si así lo decides, establecer una relación comercial.</p>
+
+      <h3>Base legal</h3>
+      <p>El tratamiento de tus datos se basa en el consentimiento que nos otorgas al ponerte en contacto con nosotros, así como en el interés legítimo de gestionar las relaciones comerciales.</p>
+
+      <h3>Conservación de los datos</h3>
+      <p>Conservamos tus datos durante el tiempo necesario para atender tu consulta o mantener la relación contractual, y posteriormente durante los plazos legalmente exigidos.</p>
+
+      <h3>Destinatarios</h3>
+      <p>No cedemos tus datos a terceros salvo obligación legal. Las comunicaciones realizadas a través de plataformas de terceros (Instagram, WhatsApp, Gmail) están sujetas a las políticas de privacidad de dichas plataformas.</p>
+
+      <h3>Tus derechos</h3>
+      <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiéndonos a agencia.yaiba@gmail.com. También tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (aepd.es).</p>
+
+      <h3>Cookies</h3>
+      <p>Esta web no utiliza cookies propias ni de terceros.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var overlay = document.getElementById('legal-overlay');
+  var btnOpen = document.getElementById('btn-privacidad');
+  var btnClose = document.getElementById('legal-close');
+  function open(){ overlay.classList.add('open'); }
+  function close(){ overlay.classList.remove('open'); }
+  btnOpen.addEventListener('click', open);
+  btnClose.addEventListener('click', close);
+  overlay.addEventListener('click', function(e){ if(e.target===overlay) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
+
+</body>
+</html>
